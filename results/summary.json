@@ -1,0 +1,93 @@
+{
+  "set": "indspeech_test",
+  "rows": [
+    {
+      "system": "noisy",
+      "arch": "noisy",
+      "scenario": null,
+      "label": "Input (tanpa proses)",
+      "pesq_wb": 1.723,
+      "stoi": 0.912,
+      "si_sdr": 2.8529999256134033,
+      "params": null,
+      "rtf": null
+    },
+    {
+      "system": "wiener",
+      "arch": "wiener",
+      "scenario": null,
+      "label": "Wiener filter",
+      "pesq_wb": 1.98,
+      "stoi": 0.911,
+      "si_sdr": 4.8520002365112305,
+      "params": null,
+      "rtf": 0.004
+    },
+    {
+      "system": "wave_unet_random",
+      "arch": "wave_unet",
+      "scenario": "random",
+      "label": "Wave-U-Net",
+      "pesq_wb": 1.977,
+      "stoi": 0.923,
+      "si_sdr": 5.485000133514404,
+      "params": 6180890,
+      "rtf": 0.01
+    },
+    {
+      "system": "wave_unet_nccl",
+      "arch": "wave_unet",
+      "scenario": "nccl",
+      "label": "Wave-U-Net",
+      "pesq_wb": 2.121,
+      "stoi": 0.922,
+      "si_sdr": 4.159999847412109,
+      "params": 6180890,
+      "rtf": 0.01
+    },
+    {
+      "system": "crn_random",
+      "arch": "crn",
+      "scenario": "random",
+      "label": "CRN",
+      "pesq_wb": 2.047,
+      "stoi": 0.92,
+      "si_sdr": 7.639999866485596,
+      "params": 17580938,
+      "rtf": 0.017
+    },
+    {
+      "system": "crn_nccl",
+      "arch": "crn",
+      "scenario": "nccl",
+      "label": "CRN",
+      "pesq_wb": 2.136,
+      "stoi": 0.921,
+      "si_sdr": 7.88700008392334,
+      "params": 17580938,
+      "rtf": 0.017
+    },
+    {
+      "system": "dccrn_random",
+      "arch": "dccrn",
+      "scenario": "random",
+      "label": "DCCRN",
+      "pesq_wb": 2.037,
+      "stoi": 0.915,
+      "si_sdr": 0.9409999847412109,
+      "params": 2696280,
+      "rtf": 0.011
+    },
+    {
+      "system": "dccrn_nccl",
+      "arch": "dccrn",
+      "scenario": "nccl",
+      "label": "DCCRN",
+      "pesq_wb": 2.075,
+      "stoi": 0.916,
+      "si_sdr": 3.937000036239624,
+      "params": 2696280,
+      "rtf": 0.011
+    }
+  ]
+}

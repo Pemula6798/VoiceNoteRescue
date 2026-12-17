@@ -1,0 +1,9 @@
+numpy
+scipy
+soundfile
+torch
+av
+pesq
+pystoi
+pandas
+matplotlib

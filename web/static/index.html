@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoiceNote Rescue</title>
+  <meta name="description" content="Perjelas voice note berbahasa Indonesia yang bising dan terkompresi, lalu bandingkan sebelum dan sesudah.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23161A3A'/%3E%3Cg fill='%2312A27A'%3E%3Crect x='7' y='13' width='3' height='6' rx='1.5'/%3E%3Crect x='12' y='9' width='3' height='14' rx='1.5'/%3E%3Crect x='17' y='6' width='3' height='20' rx='1.5'/%3E%3Crect x='22' y='11' width='3' height='10' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VoiceNote Rescue, ke atas">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="var(--tool-bg)"/>
+        <g fill="var(--clean)"><rect x="7" y="13" width="3" height="6" rx="1.5"/><rect x="12" y="9" width="3" height="14" rx="1.5"/><rect x="17" y="6" width="3" height="20" rx="1.5"/><rect x="22" y="11" width="3" height="10" rx="1.5"/></g>
+      </svg>
+      <span>VoiceNote Rescue</span>
+    </a>
+    <p class="conn" id="conn" role="status"><span class="conn-dot"></span><span id="connText">Memeriksa server lokal…</span></p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Voice note bising?<br>Dengarkan lagi dengan jelas.</h1>
+      <p class="lede">Unggah pesan suara berbahasa Indonesia yang direkam di jalan, di kendaraan, atau di kantin. Bandingkan versi asli dengan versi yang sudah dibersihkan, lalu unduh hasilnya.</p>
+    </section>
+
+    <section class="tool" id="tool" aria-label="Alat perjelas suara">
+      <!-- Kondisi kosong -->
+      <div class="drop" id="drop">
+        <input type="file" id="fileInput" accept=".wav,.mp3,.ogg,.opus,.m4a,.webm,audio/*" hidden>
+        <svg class="drop-wave" viewBox="0 0 220 56" aria-hidden="true">
+          <g fill="currentColor">
+            <rect x="0" y="22" width="6" height="12" rx="3"/><rect x="12" y="16" width="6" height="24" rx="3"/><rect x="24" y="8" width="6" height="40" rx="3"/><rect x="36" y="18" width="6" height="20" rx="3"/><rect x="48" y="12" width="6" height="32" rx="3"/><rect x="60" y="2" width="6" height="52" rx="3"/><rect x="72" y="14" width="6" height="28" rx="3"/><rect x="84" y="20" width="6" height="16" rx="3"/><rect x="96" y="10" width="6" height="36" rx="3"/><rect x="108" y="4" width="6" height="48" rx="3"/><rect x="120" y="16" width="6" height="24" rx="3"/><rect x="132" y="22" width="6" height="12" rx="3"/><rect x="144" y="12" width="6" height="32" rx="3"/><rect x="156" y="6" width="6" height="44" rx="3"/><rect x="168" y="18" width="6" height="20" rx="3"/><rect x="180" y="24" width="6" height="8" rx="3"/><rect x="192" y="14" width="6" height="28" rx="3"/><rect x="204" y="20" width="6" height="16" rx="3"/><rect x="216" y="25" width="4" height="6" rx="2"/>
+          </g>
+        </svg>
+        <p class="drop-title">Tarik file voice note ke sini</p>
+        <p class="drop-sub">WAV, MP3, atau OGG/Opus hingga 5 menit. File diproses di komputermu dan tidak dikirim ke layanan lain.</p>
+        <button class="btn btn-light" id="pickBtn" type="button">Pilih file</button>
+      </div>
+
+      <!-- Kondisi sudah ada file -->
+      <div class="work" id="work" hidden>
+        <div class="file-row">
+          <div class="file-meta">
+            <p class="file-name" id="fileName">voicenote.ogg</p>
+            <p class="file-sub" id="fileSub">0:00 · 16 kHz mono</p>
+          </div>
+          <button class="btn btn-ghost" id="replaceBtn" type="button">Ganti file</button>
+        </div>
+
+        <div class="wave-wrap">
+          <canvas id="wave" class="wave" aria-label="Bentuk gelombang. Klik untuk melompat ke posisi tertentu." role="img"></canvas>
+          <div class="wave-legend" id="waveLegend">
+            <span class="lg lg-noisy">Asli</span>
+            <span class="lg lg-clean" id="lgClean" hidden>Hasil</span>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button class="play" id="playBtn" type="button" aria-label="Putar">
+            <svg id="icoPlay" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor"/></svg>
+            <svg id="icoPause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" hidden><rect x="6" y="4" width="4.5" height="16" rx="1.5" fill="currentColor"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5" fill="currentColor"/></svg>
+          </button>
+          <p class="time"><span id="tCur">0:00</span> / <span id="tDur">0:00</span></p>
+
+          <div class="ab" role="radiogroup" aria-label="Versi yang diputar" id="abGroup">
+            <button type="button" role="radio" aria-checked="true" class="ab-opt" data-track="0" id="abA">Asli</button>
+            <button type="button" role="radio" aria-checked="false" class="ab-opt" data-track="1" id="abB" disabled>Hasil</button>
+            <span class="ab-thumb" aria-hidden="true"></span>
+          </div>
+        </div>
+        <p class="hint">Tekan <kbd>Spasi</kbd> untuk putar atau jeda, <kbd>T</kbd> untuk pindah versi tanpa menghentikan audio.</p>
+
+        <div class="controls">
+          <fieldset class="models">
+            <legend>Model</legend>
+            <div class="chips" id="modelChips"></div>
+            <div class="chips chips-small" id="scenarioChips" hidden></div>
+            <p class="model-note" id="modelNote"></p>
+          </fieldset>
+          <div class="actions">
+            <button class="btn btn-voice" id="runBtn" type="button">Perjelas suara</button>
+            <a class="btn btn-light" id="dlBtn" href="#" download aria-disabled="true">Unduh WAV</a>
+          </div>
+        </div>
+
+        <dl class="stats" id="stats" hidden>
+          <div><dt>Durasi</dt><dd id="sDur">–</dd></div>
+          <div><dt>Waktu proses</dt><dd id="sTime">–</dd></div>
+          <div><dt>Real-time factor</dt><dd id="sRtf">–</dd></div>
+          <div><dt>Diproses dengan</dt><dd id="sModel">–</dd></div>
+        </dl>
+
+        <label class="blind">
+          <input type="checkbox" id="blindToggle">
+          <span>Mode uji dengar buta</span>
+        </label>
+        <p class="blind-note" id="blindNote" hidden>Label diganti menjadi Versi 1 dan Versi 2 dengan urutan acak. Warna gelombang dan spektrogram disembunyikan. <button class="linkbtn" id="revealBtn" type="button">Tampilkan jawaban</button></p>
+      </div>
+
+      <p class="msg" id="msg" role="alert" hidden></p>
+    </section>
+
+    <section class="spectro" id="spectroSec" hidden aria-labelledby="specTitle">
+      <h2 id="specTitle">Sebelum dan sesudah</h2>
+      <p class="sec-lede">Warna terang menunjukkan energi suara yang besar. Noise biasanya terlihat sebagai lapisan rata yang menutupi seluruh frekuensi; ucapan terlihat sebagai garis-garis harmonik.</p>
+      <div class="spec-grid">
+        <figure>
+          <canvas id="specA" class="spec"></canvas>
+          <figcaption>Asli</figcaption>
+        </figure>
+        <figure>
+          <canvas id="specB" class="spec"></canvas>
+          <figcaption id="specBCap">Hasil akan muncul di sini</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="board" aria-labelledby="boardTitle">
+      <h2 id="boardTitle">Hasil evaluasi model</h2>
+      <p class="sec-lede"><span id="boardSet">Rata-rata pada test set INDspeech.</span> Nilai lebih tinggi lebih baik untuk PESQ-WB, STOI, dan SI-SDR. RTF di bawah 1 berarti proses lebih cepat dari durasi audio.</p>
+      <div class="table-wrap">
+        <table id="boardTable">
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">Skenario</th><th scope="col" class="num">PESQ-WB</th><th scope="col" class="num">STOI</th><th scope="col" class="num">SI-SDR (dB)</th><th scope="col" class="num">Parameter</th><th scope="col" class="num">RTF</th></tr>
+          </thead>
+          <tbody id="boardBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="boardEmpty">Belum ada hasil evaluasi. Setelah training, jalankan <code>python scripts/06_evaluate.py</code>; tabel ini terisi otomatis dari <code>results/summary.json</code>.</p>
+    </section>
+
+    <section class="how" aria-labelledby="howTitle">
+      <h2 id="howTitle">Yang terjadi pada file kamu</h2>
+      <ol class="steps">
+        <li><h3>Diubah ke 16 kHz mono</h3><p>Browser membuka file WAV, MP3, atau OGG/Opus dan menyamakan formatnya dengan data training.</p></li>
+        <li><h3>Dibersihkan per potongan 3 detik</h3><p>Model memproses potongan yang saling tumpang tindih, lalu menyambungkannya kembali dengan halus.</p></li>
+        <li><h3>Dibandingkan, lalu diunduh</h3><p>Pindah antara versi asli dan hasil di posisi yang sama, kemudian simpan hasilnya sebagai WAV.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Proyek Deep Learning Kelompok 18: Gregorio Keefe Jason Sucianggroho, Davinus Libran, Rafael Sacchi.</p>
+    <p>Data training: INDspeech TELDIALOG (CC BY-NC-SA 4.0), FLEURS id_id (CC BY 4.0), dan noise DEMAND. Hanya untuk penggunaan non-komersial.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

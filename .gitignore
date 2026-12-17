@@ -1,0 +1,13 @@
+# checkpoint model dan dataset tidak ikut di-push (ukurannya besar)
+checkpoints/
+*.pt
+*.tar
+*.zip
+data_raw/
+eval_sets/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
